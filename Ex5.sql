@@ -1,0 +1,32 @@
+USE test;
+
+CREATE TABLE CART_ITEMS (
+    CartItemID INT PRIMARY KEY AUTO_INCREMENT,
+    UserID INT NOT NULL,
+    ProductID INT NOT NULL,
+    Quantity INT NOT NULL CHECK (Quantity > 0),
+    AddedDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_cart (UserID, ProductID)
+);
+
+
+INSERT INTO CART_ITEMS (UserID, ProductID, Quantity)
+VALUES (101, 10, 1)
+ON DUPLICATE KEY UPDATE
+Quantity = Quantity + VALUES(Quantity);
+
+
+SELECT *
+FROM CART_ITEMS
+WHERE UserID = 101;
+
+
+UPDATE CART_ITEMS
+SET Quantity = 5
+WHERE UserID = 101
+  AND ProductID = 10;
+
+
+DELETE FROM CART_ITEMS
+WHERE UserID = 101
+  AND ProductID = 10;
